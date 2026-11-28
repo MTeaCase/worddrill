@@ -9,7 +9,7 @@ Android 单词练习与复习 App：**英译汉 / 汉译英 / 单词默写 / 听
 
 Kotlin · 原生 View · SQLite · Material 3 · minSdk 24 / targetSdk 36
 
-早期 1.0 的网页版仍可访问，仅作演示：<https://wordrill.zzlltt.xyz/>
+
 
 ## 截图
 
