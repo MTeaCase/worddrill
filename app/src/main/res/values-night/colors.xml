@@ -15,6 +15,16 @@
     <color name="text_secondary">#A6ADBE</color>
     <color name="text_hint">#7E8699</color>
     <color name="divider">#2A2E3A</color>
+    <color name="violet">#B9B0FF</color>
+    <color name="violet_container">#2C2860</color>
+    <color name="cyan">#7FDCEA</color>
+    <color name="cyan_container">#10343C</color>
+    <color name="mint_container">#15301F</color>
+    <color name="mint">#5BD08E</color>
+    <color name="glass_card">#CC171B22</color>
+    <color name="glass_dialog">#F5161A21</color>
+    <color name="glass_stroke">#1FFFFFFF</color>
+    <color name="glass_sheen">#14FFFFFF</color>
     <color name="window_start">#0B0D13</color>
     <color name="window_center">#0D1119</color>
     <color name="window_end">#0F1116</color>
@@ -30,8 +40,8 @@
     <color name="on_correct">#0B1A12</color>
     <color name="on_wrong">#1C1010</color>
     <color name="warn">#F0B060</color>
-    <color name="hero_bg">#26305C</color>
-    <color name="hero_bg_deep">#1A2142</color>
+    <color name="hero_bg">#2C3B7A</color>
+    <color name="hero_bg_deep">#46336E</color>
     <color name="hero_text">#EDF0FF</color>
     <color name="hero_sub">#C3CCF0</color>
     <color name="outline">#6B7488</color>

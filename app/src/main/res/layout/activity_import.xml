@@ -74,7 +74,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        app:cardBackgroundColor="@color/surface"
+                        app:cardBackgroundColor="@color/glass_card"
                         app:cardCornerRadius="@dimen/radius_small"
                         app:cardElevation="0dp"
                         app:strokeWidth="0dp">
@@ -140,10 +140,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                app:cardBackgroundColor="@color/surface"
+                app:cardBackgroundColor="@color/glass_card"
                 app:cardCornerRadius="@dimen/radius_card"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/divider"
+                app:strokeColor="@color/glass_stroke"
                 app:strokeWidth="1dp">
 
                 <LinearLayout

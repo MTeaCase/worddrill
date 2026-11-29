@@ -43,6 +43,8 @@ class TtsPackSheet private constructor(
         sheet = dialog
         render()
         dialog.show()
+        // Android 12+ 把弹层背后的页面模糊掉，半透明底色才是真的「磨砂玻璃」
+        Glass.applyBlur(dialog.window)
     }
 
     // ---------------------------------------------------------------- 状态渲染
@@ -132,7 +134,7 @@ class TtsPackSheet private constructor(
     }
 
     private fun confirmUninstall() {
-        MaterialAlertDialogBuilder(activity)
+        val dialog = MaterialAlertDialogBuilder(activity)
             .setTitle(R.string.tts_pack_confirm_uninstall_title)
             .setMessage(R.string.tts_pack_confirm_uninstall_message)
             .setNegativeButton(R.string.update_cancel, null)
@@ -141,7 +143,9 @@ class TtsPackSheet private constructor(
                 TtsPack.uninstall(activity)
                 onChanged()
             }
-            .show()
+            .create()
+        dialog.show()
+        Glass.applyBlur(dialog.window)
     }
 
     private fun startDownload(info: TtsPack.Info) {
@@ -238,11 +242,13 @@ class TtsPackSheet private constructor(
 
     private fun showError(title: String, message: String) {
         runCatching {
-            MaterialAlertDialogBuilder(activity)
+            val dialog = MaterialAlertDialogBuilder(activity)
                 .setTitle(title)
                 .setMessage(message)
                 .setPositiveButton(R.string.update_ok, null)
-                .show()
+                .create()
+            dialog.show()
+            Glass.applyBlur(dialog.window)
         }
     }
 

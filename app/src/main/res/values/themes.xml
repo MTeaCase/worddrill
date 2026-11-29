@@ -36,7 +36,7 @@
 
     <!-- 弹窗统一：卡片白底 + 28dp 圆角，和卡片、弹层是同一套 -->
     <style name="ThemeOverlay.WordDrill.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="backgroundTint">@color/surface</item>
+        <item name="backgroundTint">@color/glass_dialog</item>
         <item name="colorSurface">@color/surface</item>
         <item name="shapeAppearanceOverlay">@style/ShapeAppearance.WordDrill.Dialog</item>
     </style>
@@ -161,10 +161,11 @@
     </style>
 
     <style name="Widget.WordDrill.Card" parent="Widget.Material3.CardView.Elevated">
-        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="cardBackgroundColor">@color/glass_card</item>
         <item name="cardCornerRadius">@dimen/radius_card</item>
         <item name="cardElevation">0dp</item>
-        <item name="strokeWidth">0dp</item>
+        <item name="strokeColor">@color/glass_stroke</item>
+        <item name="strokeWidth">1dp</item>
     </style>
 
     <!-- 弹层里的大按钮：M3 Expressive 的胶囊形 -->
@@ -209,7 +210,7 @@
 
     <style name="Widget.WordDrill.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
         <item name="shapeAppearance">@style/ShapeAppearance.WordDrill.Sheet</item>
-        <item name="backgroundTint">@color/surface</item>
+        <item name="backgroundTint">@color/glass_dialog</item>
     </style>
 
     <style name="ShapeAppearance.WordDrill.Sheet" parent="ShapeAppearance.Material3.LargeComponent">

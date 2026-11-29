@@ -1,10 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 顶部身份卡的品牌渐变：左浅右深的蓝，避免整块死板的大色块 -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <gradient
-        android:angle="0"
-        android:endColor="@color/hero_bg_deep"
-        android:startColor="@color/hero_bg" />
-    <corners android:radius="@dimen/radius_hero" />
-</shape>
+<!--
+  顶部概览卡：蓝 → 淡紫的斜向渐变，左上角压一层白色高光、右下角一层紫光。
+  高光和光晕都是极低透明度，只有在大色块上才看得出「有厚度」。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="0"
+                android:endColor="@color/hero_bg_deep"
+                android:startColor="@color/hero_bg" />
+            <corners android:radius="@dimen/radius_hero" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.12"
+                android:centerY="0.08"
+                android:endColor="@android:color/transparent"
+                android:gradientRadius="260dp"
+                android:startColor="@color/glass_sheen"
+                android:type="radial" />
+            <corners android:radius="@dimen/radius_hero" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.92"
+                android:centerY="0.96"
+                android:endColor="@android:color/transparent"
+                android:gradientRadius="240dp"
+                android:startColor="#3328C8FF"
+                android:type="radial" />
+            <corners android:radius="@dimen/radius_hero" />
+        </shape>
+    </item>
+</layer-list>

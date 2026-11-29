@@ -20,6 +20,18 @@
     <!-- 提示文字要满足 4.5:1（在 bg 上是 4.78，在 surface_variant 上是 4.70） -->
     <color name="text_hint">#656D7C</color>
     <color name="divider">#E7EAF3</color>
+    <!-- 辅色：淡紫 / 青 / 黄 / 薄荷绿。主色仍是蓝，这几种只做图标底板和点缀 -->
+    <color name="violet">#6C63F0</color>
+    <color name="violet_container">#EAE6FF</color>
+    <color name="cyan">#0F8FA8</color>
+    <color name="cyan_container">#DCF6FA</color>
+    <color name="mint_container">#E4F6EC</color>
+    <color name="mint">#187A4B</color>
+    <!-- 液态玻璃：半透明白卡 + 半透明白描边，放在渐变背景上会透出底色 -->
+    <color name="glass_card">#E0FFFFFF</color>
+    <color name="glass_dialog">#F7FFFFFF</color>
+    <color name="glass_stroke">#A6FFFFFF</color>
+    <color name="glass_sheen">#40FFFFFF</color>
     <!-- 页面背景：上冷下暖的极浅渐变 + 两团光晕（参考 biodrill 的沉浸光感背景） -->
     <color name="window_start">#F7FAFF</color>
     <color name="window_center">#EEF4FE</color>
@@ -42,8 +54,8 @@
     <color name="warn">#A8620A</color>
     <color name="white">#FFFFFF</color>
     <!-- hero 卡片：浅色用品牌蓝配白字，深色用深底配浅字，避免夜间白字压浅蓝 -->
-    <color name="hero_bg">#2A5BE8</color>
-    <color name="hero_bg_deep">#1B3FBE</color>
+    <color name="hero_bg">#3559E6</color>
+    <color name="hero_bg_deep">#6A4BE8</color>
     <color name="hero_text">#FFFFFF</color>
     <color name="hero_sub">#EDF0FF</color>
     <!-- 描边色：比 Material 默认的灰紫更干净，留给输入框和关闭态开关 -->

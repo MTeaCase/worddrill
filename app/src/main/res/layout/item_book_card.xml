@@ -9,10 +9,10 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    app:cardBackgroundColor="@color/surface"
+    app:cardBackgroundColor="@color/glass_card"
     app:cardCornerRadius="@dimen/radius_card"
     app:cardElevation="0dp"
-    app:strokeColor="@color/divider"
+    app:strokeColor="@color/glass_stroke"
     app:strokeWidth="1dp">
 
     <LinearLayout
