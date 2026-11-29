@@ -98,6 +98,7 @@ class TtsPackSheet private constructor(
                     getString(R.string.tts_pack_sheet_body_installed, installedName)
                 }
                 binding.featureBox.visibility = if (isUpdate) View.VISIBLE else View.GONE
+                binding.tvHint.visibility = if (isUpdate) View.VISIBLE else View.GONE
                 binding.btnPrimary.text = if (isUpdate) {
                     getString(R.string.tts_pack_update, newest?.versionName.orEmpty())
                 } else {

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    输入框描边：聚焦用品牌蓝，其余用中性的 outline。
+    不走 Material 默认的灰紫（colorOnSurfaceVariant），和整页的蓝灰调子才是一套。
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/brand" android:state_focused="true" />
+    <item android:color="@color/brand" android:state_hovered="true" />
+    <item android:color="@color/outline" />
+</selector>
