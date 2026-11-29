@@ -261,6 +261,11 @@ class MineFragment : Fragment() {
         suppressSwitchEvent = false
 
         binding.tvTtsPack.text = TtsPack.label(context, packInfo)
+        // 有新版时把右侧状态染成琥珀色，给这一页加一处暖色提示
+        val hasUpdate = packInfo != null && packInfo!!.versionCode > installed
+        binding.tvTtsPack.setTextColor(
+            context.getColor(if (hasUpdate) R.color.warn else R.color.text_secondary),
+        )
         binding.tvTtsOfflineDesc.text = when {
             !supported -> getString(R.string.tts_pack_desc_unsupported)
             installed > 0 -> getString(R.string.tts_pack_desc_installed, TtsPack.installedName(context))

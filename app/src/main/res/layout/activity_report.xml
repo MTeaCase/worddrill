@@ -33,7 +33,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/hero_bg"
+                android:background="@drawable/bg_hero_gradient"
                 app:cardCornerRadius="@dimen/radius_card"
                 app:cardElevation="0dp">
 

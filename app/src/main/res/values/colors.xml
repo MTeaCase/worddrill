@@ -28,16 +28,16 @@
     <color name="mint_container">#E4F6EC</color>
     <color name="mint">#187A4B</color>
     <!-- 液态玻璃：半透明白卡 + 半透明白描边，放在渐变背景上会透出底色 -->
-    <color name="glass_card">#E0FFFFFF</color>
+    <color name="glass_card">#D6FFFFFF</color>
     <color name="glass_dialog">#F7FFFFFF</color>
     <color name="glass_stroke">#A6FFFFFF</color>
-    <color name="glass_sheen">#40FFFFFF</color>
+    <color name="glass_sheen">#59FFFFFF</color>
     <!-- 页面背景：上冷下暖的极浅渐变 + 两团光晕（参考 biodrill 的沉浸光感背景） -->
     <color name="window_start">#F7FAFF</color>
     <color name="window_center">#EEF4FE</color>
     <color name="window_end">#FBF9F4</color>
-    <color name="bloom_cool">#1F6E8BFF</color>
-    <color name="bloom_warm">#14C97A00</color>
+    <color name="bloom_cool">#2E6E8BFF</color>
+    <color name="bloom_warm">#22C97A00</color>
     <!-- 状态栏 / 导航栏取渐变两端的颜色，和背景接得上 -->
     <color name="bg_top">#F7FAFF</color>
     <color name="bg_bottom">#FBF9F4</color>

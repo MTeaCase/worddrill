@@ -10,7 +10,7 @@
                 android:angle="0"
                 android:endColor="@color/hero_bg_deep"
                 android:startColor="@color/hero_bg" />
-            <corners android:radius="@dimen/radius_hero" />
+            <corners android:radius="@dimen/radius_card" />
         </shape>
     </item>
     <item>
@@ -22,7 +22,7 @@
                 android:gradientRadius="260dp"
                 android:startColor="@color/glass_sheen"
                 android:type="radial" />
-            <corners android:radius="@dimen/radius_hero" />
+            <corners android:radius="@dimen/radius_card" />
         </shape>
     </item>
     <item>
@@ -34,7 +34,7 @@
                 android:gradientRadius="240dp"
                 android:startColor="#3328C8FF"
                 android:type="radial" />
-            <corners android:radius="@dimen/radius_hero" />
+            <corners android:radius="@dimen/radius_card" />
         </shape>
     </item>
 </layer-list>
