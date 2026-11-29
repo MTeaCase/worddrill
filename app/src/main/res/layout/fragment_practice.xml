@@ -39,7 +39,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
-                android:background="@drawable/bg_hero_gradient"
+                app:cardBackgroundColor="@color/hero_bg"
                 app:cardCornerRadius="@dimen/radius_card"
                 app:cardElevation="0dp">
 

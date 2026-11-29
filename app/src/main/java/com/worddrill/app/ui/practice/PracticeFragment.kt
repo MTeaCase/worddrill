@@ -137,7 +137,7 @@ class PracticeFragment : Fragment() {
             val selected = rowMode == target
             card.strokeWidth = dp(if (selected) 2 else 1)
             card.strokeColor = color(if (selected) R.color.brand else R.color.divider)
-            card.setCardBackgroundColor(color(if (selected) R.color.brand_soft else R.color.surface))
+            card.setCardBackgroundColor(color(if (selected) R.color.brand_soft else R.color.glass_card))
         }
         binding.tvModeDesc.setText(modeDescription(target))
     }

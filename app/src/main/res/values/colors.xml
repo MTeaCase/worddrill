@@ -28,7 +28,7 @@
     <color name="mint_container">#E4F6EC</color>
     <color name="mint">#187A4B</color>
     <!-- 液态玻璃：半透明白卡 + 半透明白描边，放在渐变背景上会透出底色 -->
-    <color name="glass_card">#D6FFFFFF</color>
+    <color name="glass_card">#CCFFFFFF</color>
     <color name="glass_dialog">#F7FFFFFF</color>
     <color name="glass_stroke">#A6FFFFFF</color>
     <color name="glass_sheen">#59FFFFFF</color>
@@ -36,8 +36,8 @@
     <color name="window_start">#F7FAFF</color>
     <color name="window_center">#EEF4FE</color>
     <color name="window_end">#FBF9F4</color>
-    <color name="bloom_cool">#2E6E8BFF</color>
-    <color name="bloom_warm">#22C97A00</color>
+    <color name="bloom_cool">#3A6E8BFF</color>
+    <color name="bloom_warm">#2AC97A00</color>
     <!-- 状态栏 / 导航栏取渐变两端的颜色，和背景接得上 -->
     <color name="bg_top">#F7FAFF</color>
     <color name="bg_bottom">#FBF9F4</color>
@@ -54,7 +54,7 @@
     <color name="warn">#A8620A</color>
     <color name="white">#FFFFFF</color>
     <!-- hero 卡片：浅色用品牌蓝配白字，深色用深底配浅字，避免夜间白字压浅蓝 -->
-    <color name="hero_bg">#3559E6</color>
+    <color name="hero_bg">#4553E4</color>
     <color name="hero_bg_deep">#6A4BE8</color>
     <color name="hero_text">#FFFFFF</color>
     <color name="hero_sub">#EDF0FF</color>
