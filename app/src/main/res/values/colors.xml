@@ -34,5 +34,7 @@
     <color name="hero_bg">#2A5BE8</color>
     <color name="hero_bg_deep">#1B3FBE</color>
     <color name="hero_text">#FFFFFF</color>
-    <color name="hero_sub">#E6EAFF</color>
+    <color name="hero_sub">#EDF0FF</color>
+    <!-- 描边色：比 Material 默认的灰紫更干净，留给输入框和关闭态开关 -->
+    <color name="outline">#8A93A8</color>
 </resources>

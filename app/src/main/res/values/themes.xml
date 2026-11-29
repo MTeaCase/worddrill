@@ -12,6 +12,9 @@
         <item name="colorOnSecondaryContainer">@color/brand_dark</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <!-- 描边：输入框、关闭态开关、卡片默认描边都从这里取，避免 Material 的灰紫 -->
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/divider</item>
         <item name="android:colorBackground">@color/bg</item>
         <item name="android:windowBackground">@color/bg</item>
         <item name="android:statusBarColor">@color/bg</item>

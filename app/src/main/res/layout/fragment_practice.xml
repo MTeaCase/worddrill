@@ -135,6 +135,7 @@
                 android:foreground="?attr/selectableItemBackground"
                 android:visibility="gone"
                 app:cardBackgroundColor="@color/brand_container"
+                app:strokeColor="@color/brand_container"
                 app:cardCornerRadius="@dimen/radius_card"
                 app:cardElevation="0dp">
 

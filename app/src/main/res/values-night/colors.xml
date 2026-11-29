@@ -26,4 +26,5 @@
     <color name="hero_bg_deep">#1A2142</color>
     <color name="hero_text">#EDF0FF</color>
     <color name="hero_sub">#C3CCF0</color>
+    <color name="outline">#6B7488</color>
 </resources>
