@@ -418,6 +418,15 @@ class ScreenshotTest {
         shadowOf(Looper.getMainLooper()).idle()
     }
 
+    /** 深色模式下的「我的」页：玻璃卡片和光晕背景在夜间要能看清层级。 */
+    @Test
+    @Config(sdk = [34], qualifiers = "w411dp-h891dp-night-xxhdpi")
+    fun renderMineDark() {
+        val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        waitForBooks(activity)
+        switchTab(activity, R.id.tab_mine, "tab_mine_dark.png")
+    }
+
     /** 离线语音包弹层：已安装 + 可更新状态，看间距、按钮和状态胶囊。 */
     @Test
     fun renderTtsPackSheet() {
