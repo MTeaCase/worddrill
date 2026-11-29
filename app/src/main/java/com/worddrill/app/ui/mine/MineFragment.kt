@@ -55,9 +55,6 @@ class MineFragment : Fragment() {
     private var packInfo: TtsPack.Info? = null
     private var packLoading = false
 
-    /** 上一次刷新时看到的引擎版本号：用来发现「刚被卸载」，切回系统语音并提示。 */
-    private var lastInstalledVersion = -1
-
     private val notifyPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             Settings.setReminderEnabled(requireContext(), granted)
@@ -251,12 +248,7 @@ class MineFragment : Fragment() {
         val supported = TtsPack.isSupported()
         val installed = TtsPack.installedVersion(context)
 
-        // 从系统卸载界面回来：`installed` 从有变成 0，提示一句并切回系统语音
-        if (lastInstalledVersion > 0 && installed <= 0) {
-            toast(getString(R.string.tts_pack_uninstalled))
-        }
-        lastInstalledVersion = installed
-
+        // 卸载完成后由 TtsPackUninstallReceiver 关掉开关、丢掉旧引擎；这里只要保证行状态是对的
         if (installed <= 0 && Settings.offlineTtsEnabled(context)) {
             Settings.setOfflineTtsEnabled(context, false)
             Tts.refreshEngine()

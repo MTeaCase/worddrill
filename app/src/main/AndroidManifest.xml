@@ -108,6 +108,15 @@
             </intent-filter>
         </activity>
 
+        <!-- 离线语音包卸载结束的回调：系统通过 PackageInstaller 回发状态 -->
+        <receiver
+            android:name=".util.TtsPackUninstallReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.worddrill.app.action.TTS_PACK_UNINSTALL_STATUS" />
+            </intent-filter>
+        </receiver>
+
         <receiver
             android:name=".ui.widget.WordDrillWidget"
             android:exported="true">

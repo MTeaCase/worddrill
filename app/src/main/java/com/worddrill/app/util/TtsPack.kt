@@ -1,6 +1,7 @@
 package com.worddrill.app.util
 
 import android.app.Activity
+import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -32,6 +33,9 @@ object TtsPack {
 
     /** 引擎 APK 的包名，改这里要同步改 Tts.kt 和主 App 的 <queries>。 */
     const val ENGINE_PACKAGE = "com.worddrill.tts"
+
+    /** 卸载流程结束的广播（系统通过 PendingIntent 回发）。 */
+    const val ACTION_UNINSTALL_STATUS = "com.worddrill.app.action.TTS_PACK_UNINSTALL_STATUS"
 
     private const val PREFS = "tts_pack"
     private const val KEY_LAST_CHECK = "last_check"
@@ -187,7 +191,14 @@ object TtsPack {
      */
     fun uninstall(activity: Activity): Boolean {
         val launched = runCatching {
-            activity.packageManager.packageInstaller.uninstall(ENGINE_PACKAGE, null)
+            val status = PendingIntent.getBroadcast(
+                activity,
+                0,
+                Intent(activity, TtsPackUninstallReceiver::class.java)
+                    .setAction(ACTION_UNINSTALL_STATUS),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+            activity.packageManager.packageInstaller.uninstall(ENGINE_PACKAGE, status.intentSender)
             true
         }.getOrDefault(false)
         if (launched) return true
