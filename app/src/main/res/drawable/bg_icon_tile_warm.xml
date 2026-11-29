@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 暖色图标底板：时间 / 提醒 / 考试 / 成就这类「与日程有关」的设置项 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/warm_bg" />
+    <corners android:radius="@dimen/radius_icon" />
+</shape>

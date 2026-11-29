@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  沉浸光感背景：一层很浅的冷→暖竖向渐变，右上角一团冷蓝、左下角一团暖琥珀。
+  两团光晕都用 radial gradient 把圆心推到角上，看不出边界，只是「亮一点」。
+  卡片放在上面是纯白的，边缘靠 1dp 浅描边分层，不用阴影。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:centerColor="@color/window_center"
+                android:endColor="@color/window_end"
+                android:startColor="@color/window_start" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.86"
+                android:centerY="0.08"
+                android:endColor="@android:color/transparent"
+                android:gradientRadius="420dp"
+                android:startColor="@color/bloom_cool"
+                android:type="radial" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.12"
+                android:centerY="0.94"
+                android:endColor="@android:color/transparent"
+                android:gradientRadius="380dp"
+                android:startColor="@color/bloom_warm"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

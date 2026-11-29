@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 绿色图标底板：备份、恢复、数据安全这类「保住数据」的设置项 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/correct_bg" />
+    <corners android:radius="@dimen/radius_icon" />
+</shape>

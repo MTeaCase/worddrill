@@ -8,7 +8,7 @@
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
+    android:background="@drawable/bg_window"
     android:orientation="vertical">
 
     <com.google.android.material.appbar.MaterialToolbar
@@ -305,7 +305,9 @@
                         <ImageView
                             style="@style/Widget.WordDrill.RowIcon"
                             android:contentDescription="@null"
-                            android:src="@drawable/ic_notifications" />
+                            android:src="@drawable/ic_notifications"
+                            android:background="@drawable/bg_icon_tile_warm"
+                            app:tint="@color/warn" />
 
                         <LinearLayout style="@style/Widget.WordDrill.RowBody">
 
@@ -539,7 +541,9 @@
                         <ImageView
                             style="@style/Widget.WordDrill.RowIcon"
                             android:contentDescription="@null"
-                            android:src="@drawable/ic_event" />
+                            android:src="@drawable/ic_event"
+                            android:background="@drawable/bg_icon_tile_warm"
+                            app:tint="@color/warn" />
 
                         <TextView
                             style="@style/Text.SettingTitle"
@@ -571,7 +575,9 @@
                         <ImageView
                             style="@style/Widget.WordDrill.RowIcon"
                             android:contentDescription="@null"
-                            android:src="@drawable/ic_ach_mastered" />
+                            android:src="@drawable/ic_ach_mastered"
+                            android:background="@drawable/bg_icon_tile_warm"
+                            app:tint="@color/warn" />
 
                         <TextView
                             style="@style/Text.SettingTitle"
@@ -686,7 +692,9 @@
                         <ImageView
                             style="@style/Widget.WordDrill.RowIcon"
                             android:contentDescription="@null"
-                            android:src="@drawable/ic_cloud_upload" />
+                            android:src="@drawable/ic_cloud_upload"
+                            android:background="@drawable/bg_icon_tile_green"
+                            app:tint="@color/correct" />
 
                         <LinearLayout style="@style/Widget.WordDrill.RowBody">
 
@@ -720,7 +728,9 @@
                         <ImageView
                             style="@style/Widget.WordDrill.RowIcon"
                             android:contentDescription="@null"
-                            android:src="@drawable/ic_cloud_download" />
+                            android:src="@drawable/ic_cloud_download"
+                            android:background="@drawable/bg_icon_tile_green"
+                            app:tint="@color/correct" />
 
                         <LinearLayout style="@style/Widget.WordDrill.RowBody">
 
@@ -754,7 +764,9 @@
                         <ImageView
                             style="@style/Widget.WordDrill.RowIcon"
                             android:contentDescription="@null"
-                            android:src="@drawable/ic_restore" />
+                            android:src="@drawable/ic_restore"
+                            android:background="@drawable/bg_icon_tile_green"
+                            app:tint="@color/correct" />
 
                         <LinearLayout style="@style/Widget.WordDrill.RowBody">
 
@@ -790,7 +802,9 @@
                         <ImageView
                             style="@style/Widget.WordDrill.RowIcon"
                             android:contentDescription="@null"
-                            android:src="@drawable/ic_backup" />
+                            android:src="@drawable/ic_backup"
+                            android:background="@drawable/bg_icon_tile_green"
+                            app:tint="@color/correct" />
 
                         <LinearLayout style="@style/Widget.WordDrill.RowBody">
 
@@ -822,7 +836,9 @@
                         <ImageView
                             style="@style/Widget.WordDrill.RowIcon"
                             android:contentDescription="@null"
-                            android:src="@drawable/ic_schedule" />
+                            android:src="@drawable/ic_schedule"
+                            android:background="@drawable/bg_icon_tile_green"
+                            app:tint="@color/correct" />
 
                         <TextView
                             style="@style/Text.SettingTitle"
@@ -854,7 +870,9 @@
                         <ImageView
                             style="@style/Widget.WordDrill.RowIcon"
                             android:contentDescription="@null"
-                            android:src="@drawable/ic_history" />
+                            android:src="@drawable/ic_history"
+                            android:background="@drawable/bg_icon_tile_green"
+                            app:tint="@color/correct" />
 
                         <TextView
                             style="@style/Text.SettingTitle"
@@ -888,7 +906,9 @@
                         <ImageView
                             style="@style/Widget.WordDrill.RowIcon"
                             android:contentDescription="@null"
-                            android:src="@drawable/ic_save" />
+                            android:src="@drawable/ic_save"
+                            android:background="@drawable/bg_icon_tile_green"
+                            app:tint="@color/correct" />
 
                         <TextView
                             style="@style/Text.SettingTitle"
@@ -913,7 +933,9 @@
                         <ImageView
                             style="@style/Widget.WordDrill.RowIcon"
                             android:contentDescription="@null"
-                            android:src="@drawable/ic_delete_sweep" />
+                            android:src="@drawable/ic_delete_sweep"
+                            android:background="@drawable/bg_icon_tile_red"
+                            app:tint="@color/wrong" />
 
                         <TextView
                             style="@style/Text.SettingTitle"
@@ -940,7 +962,9 @@
                         <ImageView
                             style="@style/Widget.WordDrill.RowIcon"
                             android:contentDescription="@null"
-                            android:src="@drawable/ic_refresh" />
+                            android:src="@drawable/ic_refresh"
+                            android:background="@drawable/bg_icon_tile_green"
+                            app:tint="@color/correct" />
 
                         <LinearLayout style="@style/Widget.WordDrill.RowBody">
 
@@ -974,7 +998,9 @@
                         <ImageView
                             style="@style/Widget.WordDrill.RowIcon"
                             android:contentDescription="@null"
-                            android:src="@drawable/ic_delete" />
+                            android:src="@drawable/ic_delete"
+                            android:background="@drawable/bg_icon_tile_red"
+                            app:tint="@color/wrong" />
 
                         <LinearLayout style="@style/Widget.WordDrill.RowBody">
 
@@ -1094,7 +1120,9 @@
                         <ImageView
                             style="@style/Widget.WordDrill.RowIcon"
                             android:contentDescription="@null"
-                            android:src="@drawable/ic_lock" />
+                            android:src="@drawable/ic_lock"
+                            android:background="@drawable/bg_icon_tile_green"
+                            app:tint="@color/correct" />
 
                         <LinearLayout style="@style/Widget.WordDrill.RowBody">
 

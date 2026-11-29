@@ -15,6 +15,14 @@
     <color name="text_secondary">#A6ADBE</color>
     <color name="text_hint">#7E8699</color>
     <color name="divider">#2A2E3A</color>
+    <color name="window_start">#0B0D13</color>
+    <color name="window_center">#0D1119</color>
+    <color name="window_end">#0F1116</color>
+    <color name="bloom_cool">#2693AAFF</color>
+    <color name="bloom_warm">#1FC97A00</color>
+    <color name="bg_top">#0B0D13</color>
+    <color name="bg_bottom">#0F1116</color>
+    <color name="warm_bg">#3A2D12</color>
     <color name="correct">#5BD08E</color>
     <color name="correct_bg">#15301F</color>
     <color name="wrong">#F0756C</color>

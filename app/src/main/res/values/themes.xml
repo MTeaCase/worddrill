@@ -11,19 +11,43 @@
         <item name="colorSecondaryContainer">@color/brand_container</item>
         <item name="colorOnSecondaryContainer">@color/brand_dark</item>
         <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <!-- 各层容器色统一用卡片白，免得 Material 默认的灰阶混进蓝色调里 -->
+        <item name="colorSurfaceContainerLowest">@color/surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_container</item>
         <!-- 描边：输入框、关闭态开关、卡片默认描边都从这里取，避免 Material 的灰紫 -->
         <item name="colorOutline">@color/outline</item>
         <item name="colorOutlineVariant">@color/divider</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.WordDrill.Dialog</item>
+        <!-- 关闭海拔叠加着色，卡片颜色不会被按高度再染一层 -->
+        <item name="elevationOverlayEnabled">false</item>
         <item name="android:colorBackground">@color/bg</item>
-        <item name="android:windowBackground">@color/bg</item>
-        <item name="android:statusBarColor">@color/bg</item>
-        <item name="android:navigationBarColor">@color/bg</item>
+        <!-- 窗口背景是带光晕的浅渐变，各页根布局也用同一张图，滚动时不会露底 -->
+        <item name="android:windowBackground">@drawable/bg_window</item>
+        <item name="android:statusBarColor">@color/bg_top</item>
+        <item name="android:navigationBarColor">@color/bg_bottom</item>
         <item name="android:windowLightStatusBar">@bool/light_status_bar</item>
     </style>
 
+    <!-- 弹窗统一：卡片白底 + 28dp 圆角，和卡片、弹层是同一套 -->
+    <style name="ThemeOverlay.WordDrill.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="backgroundTint">@color/surface</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.WordDrill.Dialog</item>
+    </style>
+
+    <style name="ShapeAppearance.WordDrill.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+
     <style name="Toolbar.WordDrill" parent="Widget.Material3.Toolbar">
-        <item name="android:background">@color/bg</item>
+        <item name="android:background">@android:color/transparent</item>
         <item name="titleTextColor">@color/text_primary</item>
         <item name="subtitleTextColor">@color/text_secondary</item>
         <item name="navigationIconTint">@color/text_primary</item>
