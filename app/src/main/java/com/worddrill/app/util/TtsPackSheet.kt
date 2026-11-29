@@ -66,6 +66,12 @@ class TtsPackSheet private constructor(
                 binding.tvBody.text = getString(R.string.tts_pack_message_unsupported)
                 binding.btnPrimary.text = getString(R.string.tts_pack_close)
                 binding.btnPrimary.setOnClickListener { sheet?.dismiss() }
+                // 少见情况：32 位设备上却已经装了包（比如从别处侧载），仍然允许卸掉
+                if (TtsPack.isInstalled(activity)) {
+                    binding.secondaryRow.visibility = View.VISIBLE
+                    binding.btnUninstall.visibility = View.VISIBLE
+                    binding.btnUninstall.setOnClickListener { confirmUninstall() }
+                }
             }
 
             TtsPack.SheetMode.NO_MANIFEST -> {
