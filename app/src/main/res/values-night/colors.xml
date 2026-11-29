@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- 深色模式配色：只覆盖需要变化的部分，其余沿用默认（夜间）色 -->
-    <color name="brand">#7C8FF2</color>
-    <color name="brand_dark">#C9D2FF</color>
-    <color name="brand_container">#2A3160</color>
-    <color name="brand_soft">#222A4A</color>
+    <color name="brand">#93AAFF</color>
+    <color name="brand_dark">#D6E0FF</color>
+    <color name="brand_container">#2A3360</color>
+    <color name="brand_soft">#212845</color>
     <color name="accent">#F0B060</color>
     <color name="star">#F2B03C</color>
-    <color name="bg">#121318</color>
-    <color name="surface">#1B1D24</color>
+    <color name="bg">#0E1016</color>
+    <color name="surface">#181B22</color>
     <color name="surface_variant">#22252E</color>
-    <color name="text_primary">#E8EAF0</color>
-    <color name="text_secondary">#A2A9BA</color>
+    <color name="surface_container">#20242E</color>
+    <color name="text_primary">#ECEFF6</color>
+    <color name="text_secondary">#A6ADBE</color>
     <color name="text_hint">#7E8699</color>
-    <color name="divider">#2C2F39</color>
+    <color name="divider">#2A2E3A</color>
     <color name="correct">#5BD08E</color>
     <color name="correct_bg">#15301F</color>
     <color name="wrong">#F0756C</color>
@@ -22,6 +23,7 @@
     <color name="on_wrong">#1C1010</color>
     <color name="warn">#F0B060</color>
     <color name="hero_bg">#26305C</color>
+    <color name="hero_bg_deep">#1A2142</color>
     <color name="hero_text">#EDF0FF</color>
     <color name="hero_sub">#C3CCF0</color>
 </resources>

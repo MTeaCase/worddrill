@@ -55,6 +55,9 @@ class MineFragment : Fragment() {
     private var packInfo: TtsPack.Info? = null
     private var packLoading = false
 
+    /** 上一次刷新时看到的引擎版本号：用来发现「刚被卸载」，切回系统语音并提示。 */
+    private var lastInstalledVersion = -1
+
     private val notifyPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             Settings.setReminderEnabled(requireContext(), granted)
@@ -188,10 +191,28 @@ class MineFragment : Fragment() {
         binding.btnLicense.setOnClickListener { startActivity(PrivacyActivity.licenseIntent(requireContext())) }
         binding.btnAbout.setOnClickListener { AboutDialog.show(activity()) }
 
-        binding.tvVersion.text = "WordDrill ${BuildConfig.VERSION_NAME}"
+        binding.tvVersion.text = "v${BuildConfig.VERSION_NAME}"
+
+        // 整行可点：点行的任何位置都能切换开关，不必非得戳中那个小滑块
+        bindToggleRow(binding.rowSwTts, binding.swTts)
+        bindToggleRow(binding.rowSwTtsOffline, binding.swTtsOffline)
+        bindToggleRow(binding.rowSwReminder, binding.swReminder)
+        bindToggleRow(binding.rowSwExampleAi, binding.swExampleAi)
+        bindToggleRow(binding.rowSwSelfRating, binding.swSelfRating)
+        bindToggleRow(binding.rowSwVary, binding.swVaryDistractors)
+        bindToggleRow(binding.rowSwReveal, binding.swRevealMeanings)
+        bindToggleRow(binding.rowSwAutoBackup, binding.swAutoBackup)
+
         refreshSwitches()
         refreshVoiceSettings()
         refreshAutoBackupTime()
+    }
+
+    private fun bindToggleRow(row: View, switch: android.widget.CompoundButton) {
+        row.setOnClickListener {
+            if (!switch.isEnabled) return@setOnClickListener
+            switch.toggle()
+        }
     }
 
     override fun onResume() {
@@ -229,6 +250,12 @@ class MineFragment : Fragment() {
         val context = requireContext()
         val supported = TtsPack.isSupported()
         val installed = TtsPack.installedVersion(context)
+
+        // 从系统卸载界面回来：`installed` 从有变成 0，提示一句并切回系统语音
+        if (lastInstalledVersion > 0 && installed <= 0) {
+            toast(getString(R.string.tts_pack_uninstalled))
+        }
+        lastInstalledVersion = installed
 
         if (installed <= 0 && Settings.offlineTtsEnabled(context)) {
             Settings.setOfflineTtsEnabled(context, false)
@@ -300,14 +327,33 @@ class MineFragment : Fragment() {
         binding.tvExam.text = examLabel()
         binding.tvTheme.text = themeLabel(Settings.themeMode(requireContext()))
         refreshBackupControls()
-        Bg.run({ repo.achievementState().count { it.second > 0 } }) { result ->
-            result.onSuccess { unlocked ->
-                if (_binding != null) {
-                    binding.tvAchievements.text = "$unlocked / ${Achievements.ALL.size}"
-                }
+
+        // 概览卡和成就数一起取，少开一个后台线程
+        val appContext = requireContext().applicationContext
+        Bg.run({
+            val unlocked = repo.achievementState().count { it.second > 0 }
+            val summary = repo.studySummary(7, Settings.newQuota(appContext))
+            Overview(unlocked, summary.todayAnswered, summary.streak, summary.dueReview)
+        }) { result ->
+            result.onSuccess { overview ->
+                if (_binding == null) return@onSuccess
+                binding.tvAchievements.text = "${overview.unlocked} / ${Achievements.ALL.size}"
+                binding.tvHeroToday.text = overview.todayAnswered.toString()
+                binding.tvHeroStats.text = getString(
+                    R.string.settings_hero_stats,
+                    overview.streak,
+                    overview.dueReview,
+                )
             }
         }
     }
+
+    private data class Overview(
+        val unlocked: Int,
+        val todayAnswered: Int,
+        val streak: Int,
+        val dueReview: Int,
+    )
 
     private fun examLabel(): String {
         val date = Settings.examDate(requireContext())

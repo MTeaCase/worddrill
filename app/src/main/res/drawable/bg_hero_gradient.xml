@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 顶部身份卡的品牌渐变：左浅右深的蓝，避免整块死板的大色块 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="0"
+        android:endColor="@color/hero_bg_deep"
+        android:startColor="@color/hero_bg" />
+    <corners android:radius="@dimen/radius_hero" />
+</shape>

@@ -11,6 +11,7 @@
         <item name="colorSecondaryContainer">@color/brand_container</item>
         <item name="colorOnSecondaryContainer">@color/brand_dark</item>
         <item name="colorSurface">@color/surface</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
         <item name="android:colorBackground">@color/bg</item>
         <item name="android:windowBackground">@color/bg</item>
         <item name="android:statusBarColor">@color/bg</item>
@@ -23,6 +24,14 @@
         <item name="titleTextColor">@color/text_primary</item>
         <item name="subtitleTextColor">@color/text_secondary</item>
         <item name="navigationIconTint">@color/text_primary</item>
+        <!-- 大标题：Expressive 的层级靠字重和字号拉开，不靠分割线 -->
+        <item name="titleTextAppearance">@style/TextAppearance.WordDrill.Toolbar</item>
+    </style>
+
+    <style name="TextAppearance.WordDrill.Toolbar" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.015</item>
     </style>
 
     <!-- 底部导航的标签，默认偏大，压到 10sp 让整条更矮 -->
@@ -35,22 +44,26 @@
         <item name="android:color">@color/brand_soft</item>
     </style>
 
+    <!-- 分段标题：17sp 中黑，不加全大写；HarmonyOS 那种「安静但分明」的分组感 -->
     <style name="Text.SectionLabel" parent="">
-        <item name="android:textSize">12sp</item>
-        <item name="android:textColor">@color/text_secondary</item>
-        <item name="android:letterSpacing">0.08</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
     <!-- 设置页的一套行式：标题 / 当前值 / 说明 / 操作，字号与颜色只有这四种 -->
     <style name="Text.SettingTitle" parent="">
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">15sp</item>
         <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
     <style name="Text.SettingValue" parent="">
         <item name="android:textSize">13sp</item>
         <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:maxWidth">164dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
     </style>
 
     <style name="Text.SettingDesc" parent="">
@@ -60,19 +73,22 @@
     </style>
 
     <style name="Text.SettingAction" parent="">
-        <item name="android:textSize">14sp</item>
-        <item name="android:textColor">@color/brand</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
     <!-- 卡片内容统一 16dp 横向内边距：整页的文字都从同一条左基线开始 -->
     <style name="Widget.WordDrill.SettingRow" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:minHeight">48dp</item>
+        <item name="android:minHeight">@dimen/row_min</item>
         <item name="android:orientation">horizontal</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingTop">10dp</item>
         <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingBottom">10dp</item>
     </style>
 
     <style name="Widget.WordDrill.SettingDivider" parent="">
@@ -83,10 +99,84 @@
         <item name="android:background">@color/divider</item>
     </style>
 
+    <!--
+        新的设置行：左侧方形图标底板 + 标题/说明 + 开关或当前值 + 箭头。
+        图标底板用品牌容器的浅蓝，图标本身用 primary，一眼能认出这是「设置项」。
+    -->
+    <style name="Widget.WordDrill.Row" parent="Widget.WordDrill.SettingRow">
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Widget.WordDrill.RowIcon" parent="">
+        <item name="android:layout_width">@dimen/row_icon</item>
+        <item name="android:layout_height">@dimen/row_icon</item>
+        <item name="android:layout_marginEnd">14dp</item>
+        <item name="android:background">@drawable/bg_icon_tile</item>
+        <item name="android:padding">9dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="tint">@color/brand</item>
+    </style>
+
+    <style name="Widget.WordDrill.RowBody" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginEnd">12dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <!-- 分隔线从文字左基线起（40 图标 + 14 间距），不和卡片边缘连成一条 -->
+    <style name="Widget.WordDrill.RowDivider" parent="Widget.WordDrill.SettingDivider">
+        <item name="android:layout_marginStart">70dp</item>
+    </style>
+
+    <style name="Widget.WordDrill.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="cardCornerRadius">@dimen/radius_card</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- 弹层里的大按钮：M3 Expressive 的胶囊形 -->
+    <style name="Widget.WordDrill.PillButton" parent="Widget.Material3.Button">
+        <item name="cornerRadius">26dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="Widget.WordDrill.PillButton.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="cornerRadius">26dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- 底部弹层：顶部 28dp 大圆角，和卡片一脉相承 -->
+    <style name="ThemeOverlay.WordDrill.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.WordDrill.BottomSheet</item>
+    </style>
+
+    <style name="Widget.WordDrill.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="shapeAppearance">@style/ShapeAppearance.WordDrill.Sheet</item>
+        <item name="backgroundTint">@color/surface</item>
+    </style>
+
+    <style name="ShapeAppearance.WordDrill.Sheet" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">@dimen/radius_sheet</item>
+        <item name="cornerSizeTopRight">@dimen/radius_sheet</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
     <style name="Text.CardTitle" parent="">
         <item name="android:textSize">16sp</item>
         <item name="android:textColor">@color/text_primary</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
     <style name="Text.CardSubtitle" parent="">
@@ -95,8 +185,8 @@
     </style>
 
     <style name="Text.Hero" parent="">
-        <item name="android:textSize">26sp</item>
+        <item name="android:textSize">27sp</item>
         <item name="android:textColor">@color/hero_text</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 </resources>

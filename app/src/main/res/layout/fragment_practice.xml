@@ -40,7 +40,7 @@
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
                 app:cardBackgroundColor="@color/hero_bg"
-                app:cardCornerRadius="16dp"
+                app:cardCornerRadius="@dimen/radius_card"
                 app:cardElevation="0dp">
 
                 <LinearLayout
@@ -135,7 +135,7 @@
                 android:foreground="?attr/selectableItemBackground"
                 android:visibility="gone"
                 app:cardBackgroundColor="@color/brand_container"
-                app:cardCornerRadius="16dp"
+                app:cardCornerRadius="@dimen/radius_card"
                 app:cardElevation="0dp">
 
                 <LinearLayout
@@ -229,7 +229,7 @@
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackground"
                     app:cardBackgroundColor="@color/surface"
-                    app:cardCornerRadius="12dp"
+                    app:cardCornerRadius="@dimen/radius_small"
                     app:cardElevation="0dp"
                     app:strokeColor="@color/divider"
                     app:strokeWidth="1dp">
@@ -263,7 +263,7 @@
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackground"
                     app:cardBackgroundColor="@color/surface"
-                    app:cardCornerRadius="12dp"
+                    app:cardCornerRadius="@dimen/radius_small"
                     app:cardElevation="0dp"
                     app:strokeColor="@color/divider"
                     app:strokeWidth="1dp">
@@ -297,7 +297,7 @@
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackground"
                     app:cardBackgroundColor="@color/surface"
-                    app:cardCornerRadius="12dp"
+                    app:cardCornerRadius="@dimen/radius_small"
                     app:cardElevation="0dp"
                     app:strokeColor="@color/divider"
                     app:strokeWidth="1dp">
@@ -330,7 +330,7 @@
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackground"
                     app:cardBackgroundColor="@color/surface"
-                    app:cardCornerRadius="12dp"
+                    app:cardCornerRadius="@dimen/radius_small"
                     app:cardElevation="0dp"
                     app:strokeColor="@color/divider"
                     app:strokeWidth="1dp">
@@ -371,7 +371,7 @@
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackground"
                     app:cardBackgroundColor="@color/surface"
-                    app:cardCornerRadius="12dp"
+                    app:cardCornerRadius="@dimen/radius_small"
                     app:cardElevation="0dp"
                     app:strokeColor="@color/divider"
                     app:strokeWidth="1dp">
@@ -405,7 +405,7 @@
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackground"
                     app:cardBackgroundColor="@color/surface"
-                    app:cardCornerRadius="12dp"
+                    app:cardCornerRadius="@dimen/radius_small"
                     app:cardElevation="0dp"
                     app:strokeColor="@color/divider"
                     app:strokeWidth="1dp">
@@ -439,7 +439,7 @@
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackground"
                     app:cardBackgroundColor="@color/surface"
-                    app:cardCornerRadius="12dp"
+                    app:cardCornerRadius="@dimen/radius_small"
                     app:cardElevation="0dp"
                     app:strokeColor="@color/divider"
                     app:strokeWidth="1dp">
@@ -472,7 +472,7 @@
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackground"
                     app:cardBackgroundColor="@color/surface"
-                    app:cardCornerRadius="12dp"
+                    app:cardCornerRadius="@dimen/radius_small"
                     app:cardElevation="0dp"
                     app:strokeColor="@color/divider"
                     app:strokeWidth="1dp">
@@ -511,7 +511,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 app:cardBackgroundColor="@color/surface"
-                app:cardCornerRadius="16dp"
+                app:cardCornerRadius="@dimen/radius_card"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/divider"
                 app:strokeWidth="1dp">

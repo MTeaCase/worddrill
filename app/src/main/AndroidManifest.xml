@@ -7,6 +7,9 @@
     <!-- Android 8.0+ 应用内自动更新需要这个权限，配合「安装未知应用」授权使用 -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
+    <!-- 卸载离线语音包（别的包）要走 PackageInstaller，需要这个普通权限 -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
     <!-- Android 13+ 发复习提醒需要运行时授权 -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
@@ -18,6 +21,15 @@
 
         <!-- 离线语音包（独立安装的 TTS 引擎）：要能查它的版本号，才判断得出「装没装 / 有没有新版」 -->
         <package android:name="com.worddrill.tts" />
+
+        <!--
+            Android 11+ 的包可见性：解析不到系统卸载器时，ACTION_DELETE 会静默失败。
+            PackageInstaller 是首选路径，这一条是给老机型和少数 ROM 兜底的。
+        -->
+        <intent>
+            <action android:name="android.intent.action.DELETE" />
+            <data android:scheme="package" />
+        </intent>
     </queries>
 
     <application

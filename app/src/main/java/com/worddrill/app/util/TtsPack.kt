@@ -5,13 +5,11 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.provider.Settings
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.worddrill.app.BuildConfig
 import com.worddrill.app.R
-import com.worddrill.app.databinding.DialogUpdateProgressBinding
 import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
@@ -27,6 +25,8 @@ import java.net.URL
  *
  * 清单 tts-engine.json 与更新清单同一套路（Gitee raw 优先、CF Pages 兜底），
  * 这样引擎单独升级不用发主 App 版本。
+ *
+ * 界面部分在 [TtsPackSheet]（底部弹层）；这里只留状态查询、清单拉取和卸载动作。
  */
 object TtsPack {
 
@@ -46,6 +46,24 @@ object TtsPack {
         val content: String = "",
     )
 
+    /** 弹层要展示的状态；抽成枚举是为了能单测，不用起界面。 */
+    enum class SheetMode {
+        /** 32 位设备，装不了。 */
+        UNSUPPORTED,
+
+        /** 没装，而且清单也没拉到（断网），不给下载按钮，避免下到错误页面。 */
+        NO_MANIFEST,
+
+        /** 没装，可以下载。 */
+        NOT_INSTALLED,
+
+        /** 装了，没有新版。 */
+        INSTALLED,
+
+        /** 装了，清单里有更新的版本。 */
+        UPDATE,
+    }
+
     /** 设备的 ABI 能不能跑它；32 位机器直接不给入口，免得装个用不了的包。 */
     fun isSupported(): Boolean = Build.SUPPORTED_ABIS.any { it == "arm64-v8a" }
 
@@ -61,6 +79,15 @@ object TtsPack {
     }.getOrDefault(0)
 
     fun isInstalled(context: Context): Boolean = installedVersion(context) > 0
+
+    /** 状态推导，纯函数，单测覆盖。 */
+    internal fun modeFor(supported: Boolean, installed: Int, newest: Info?): SheetMode = when {
+        !supported -> SheetMode.UNSUPPORTED
+        installed > 0 && newest != null && newest.versionCode > installed -> SheetMode.UPDATE
+        installed > 0 -> SheetMode.INSTALLED
+        newest == null -> SheetMode.NO_MANIFEST
+        else -> SheetMode.NOT_INSTALLED
+    }
 
     /** 设置页那一行的右侧文案。 */
     fun label(context: Context, newest: Info?): String {
@@ -85,7 +112,7 @@ object TtsPack {
     fun installedName(context: Context): String = versionName(context)
 
     /**
-     * 拉清单拿最新版。失败就返回 null（设置页只显示本地状态，不打扰用户）。
+     * 拉清单拿最新版。失败就返回 null（弹层里只显示本地状态，不打扰用户）。
      * 两小时内重复进设置页不重复请求。
      */
     fun newest(context: Context, force: Boolean = false): Info? {
@@ -144,184 +171,49 @@ object TtsPack {
 
     // ---------------------------------------------------------------- 交互
 
-    /** 点「离线语音包」这一行时的弹窗。 */
+    /** 点「离线语音包」这一行时弹出的底部弹层。 */
     fun showDialog(activity: AppCompatActivity, newest: Info?, onChanged: () -> Unit) {
-        val installed = installedVersion(activity)
-        val supported = isSupported()
-
-        if (!supported) {
-            MaterialAlertDialogBuilder(activity)
-                .setTitle(R.string.tts_pack_title)
-                .setMessage(R.string.tts_pack_message_unsupported)
-                .setPositiveButton(R.string.update_ok, null)
-                .show()
-            return
-        }
-
-        if (installed <= 0) {
-            if (newest == null) {
-                // 拉不到清单就不猜地址：直接说明连不上，避免下到一个 HTML 或过期包
-                MaterialAlertDialogBuilder(activity)
-                    .setTitle(R.string.tts_pack_title)
-                    .setMessage(R.string.tts_pack_no_manifest)
-                    .setPositiveButton(R.string.update_ok, null)
-                    .show()
-                return
-            }
-            val size = newest.size.takeIf { it > 0 }?.let { ApkDownloader.formatSize(it) }
-            val message = buildString {
-                append(activity.getString(R.string.tts_pack_message_not_installed))
-                if (size != null) append("\n\n").append(activity.getString(R.string.tts_pack_size, size))
-            }
-            MaterialAlertDialogBuilder(activity)
-                .setTitle(R.string.tts_pack_title)
-                .setMessage(message)
-                .setNegativeButton(R.string.update_cancel, null)
-                .setPositiveButton(R.string.tts_pack_download) { _, _ ->
-                    download(activity, newest, onChanged)
-                }
-                .show()
-            return
-        }
-
-        val hasUpdate = newest != null && newest.versionCode > installed
-        val message = buildString {
-            append(
-                activity.getString(
-                    R.string.tts_pack_message_installed,
-                    versionName(activity),
-                ),
-            )
-            if (hasUpdate && newest != null) {
-                append("\n\n").append(activity.getString(R.string.tts_pack_message_outdated, newest.versionName))
-            }
-        }
-        val builder = MaterialAlertDialogBuilder(activity)
-            .setTitle(R.string.tts_pack_title)
-            .setMessage(message)
-            .setNegativeButton(R.string.update_ok, null)
-            .setNeutralButton(R.string.tts_pack_uninstall) { _, _ -> uninstall(activity) }
-        if (hasUpdate && newest != null) {
-            builder.setPositiveButton(activity.getString(R.string.tts_pack_update, newest.versionName)) { _, _ ->
-                download(activity, newest, onChanged)
-            }
-        } else {
-            builder.setPositiveButton(R.string.tts_pack_test) { _, _ ->
-                Tts.refreshEngine()
-                Tts.speak(activity, "hello, this is a test") { reason -> toast(activity, reason) }
-            }
-        }
-        builder.show()
+        TtsPackSheet.open(activity, newest, onChanged)
     }
 
-    /** 下载 + MD5/包名校验 + 拉起系统安装器。流程和自动更新完全一致。 */
-    fun download(activity: AppCompatActivity, info: Info, onChanged: () -> Unit) {
-        if (info.url.isBlank()) {
-            toast(activity, activity.getString(R.string.update_no_url))
-            return
-        }
-        val dir = apkDir(activity)
-        if (dir == null) {
-            toast(activity, activity.getString(R.string.update_no_storage))
-            return
-        }
-        runCatching { dir.listFiles()?.forEach { if (it.isFile) it.delete() } }
+    /**
+     * 卸载引擎包。返回 true 表示已经把系统的卸载界面/应用信息页拉起来了。
+     *
+     * 以前只发 `Intent.ACTION_DELETE`，在 Android 11+ 上会因为「包可见性」解析不到
+     * 系统卸载器而静默失败（看到的现象就是「点卸载没反应」）。现在三条路依次试：
+     *  1. PackageInstaller.uninstall —— 系统级 API，直接弹卸载确认，不经过 Intent 解析；
+     *  2. ACTION_DELETE —— 老机型 / 少数 ROM 的兜底；
+     *  3. 应用详情页 —— 前两条都不行时，至少让用户能手动卸。
+     */
+    fun uninstall(activity: Activity): Boolean {
+        val launched = runCatching {
+            activity.packageManager.packageInstaller.uninstall(ENGINE_PACKAGE, null)
+            true
+        }.getOrDefault(false)
+        if (launched) return true
 
-        val safeName = info.versionName.replace(Regex("[^0-9A-Za-z._-]"), "_")
-        val target = File(dir, "WordDrill-tts-engine-$safeName.apk")
-
-        val view = DialogUpdateProgressBinding.inflate(activity.layoutInflater)
-        val progressDialog = MaterialAlertDialogBuilder(activity)
-            .setTitle(activity.getString(R.string.tts_pack_downloading))
-            .setView(view.root)
-            .setNegativeButton(R.string.update_cancel, null)
-            .setCancelable(false)
-            .create()
-
-        val downloader = ApkDownloader(info.url, target)
-        var cancelled = false
-
-        progressDialog.setOnShowListener {
-            progressDialog.getButton(AlertDialog.BUTTON_NEGATIVE).setOnClickListener {
-                cancelled = true
-                downloader.cancel()
-                view.tvProgress.text = activity.getString(R.string.update_cancelled)
-                progressDialog.dismiss()
+        for ((index, intent) in uninstallIntents().withIndex()) {
+            if (runCatching { activity.startActivity(intent) }.isSuccess) {
+                if (index > 0) toast(activity, activity.getString(R.string.tts_pack_uninstall_manual))
+                return true
             }
         }
-        progressDialog.show()
-        view.tvProgress.text = activity.getString(R.string.update_connecting)
-
-        val worker = Thread({
-            val result = runCatching {
-                downloader.download { percent, done, total ->
-                    Bg.post {
-                        if (activity.isFinishing || activity.isDestroyed || !progressDialog.isShowing) return@post
-                        if (percent >= 0) {
-                            view.progress.setProgressCompat(percent, true)
-                            view.tvProgress.text = activity.getString(
-                                R.string.update_progress,
-                                percent,
-                                ApkDownloader.formatSize(done),
-                                ApkDownloader.formatSize(total),
-                            )
-                        } else {
-                            view.tvProgress.text = activity.getString(
-                                R.string.update_progress_unknown,
-                                ApkDownloader.formatSize(done),
-                            )
-                        }
-                    }
-                }
-                target
-            }
-            Bg.post {
-                if (progressDialog.isShowing) progressDialog.dismiss()
-                if (cancelled || activity.isFinishing || activity.isDestroyed) return@post
-                result.onSuccess { apk ->
-                    val error = ApkInstaller.verify(
-                        activity,
-                        apk,
-                        info.md5,
-                        info.versionCode,
-                        expectedPackage = ENGINE_PACKAGE,
-                    )
-                    if (error != null) {
-                        MaterialAlertDialogBuilder(activity)
-                            .setTitle(R.string.update_apk_invalid_title)
-                            .setMessage(error)
-                            .setPositiveButton(R.string.update_ok, null)
-                            .show()
-                        return@onSuccess
-                    }
-                    toast(activity, activity.getString(R.string.tts_pack_installing))
-                    ApkInstaller.install(activity, apk)
-                    onChanged()
-                }.onFailure { error ->
-                    MaterialAlertDialogBuilder(activity)
-                        .setTitle(R.string.update_download_failed_title)
-                        .setMessage(
-                            activity.getString(
-                                R.string.update_download_failed,
-                                error.message ?: "未知错误",
-                            ),
-                        )
-                        .setPositiveButton(R.string.update_ok, null)
-                        .show()
-                }
-            }
-        }, "worddrill-tts-pack")
-        worker.isDaemon = true
-        worker.start()
+        toast(activity, activity.getString(R.string.tts_pack_uninstall_failed))
+        return false
     }
 
-    fun uninstall(activity: Activity) {
-        val intent = Intent(Intent.ACTION_DELETE, Uri.parse("package:$ENGINE_PACKAGE"))
-        runCatching { activity.startActivity(intent) }
-            .onFailure { toast(activity, activity.getString(R.string.tts_pack_uninstall_failed)) }
+    /** 兜底的卸载入口，顺序固定，便于单测。 */
+    internal fun uninstallIntents(): List<Intent> {
+        val uri = Uri.parse("package:$ENGINE_PACKAGE")
+        return listOf(
+            Intent(Intent.ACTION_DELETE, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, uri)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
     }
 
-    private fun apkDir(context: Context): File? {
+    /** 下载目录：优先外部私有目录，拿不到就退到内部目录。 */
+    internal fun apkDir(context: Context): File? {
         val base = context.getExternalFilesDir("apk") ?: File(context.filesDir, "apk")
         if (base.exists()) return base
         return if (base.mkdirs()) base else null

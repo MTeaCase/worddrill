@@ -418,6 +418,44 @@ class ScreenshotTest {
         shadowOf(Looper.getMainLooper()).idle()
     }
 
+    /** 离线语音包弹层：已安装 + 可更新状态，看间距、按钮和状态胶囊。 */
+    @Test
+    fun renderTtsPackSheet() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val themed = ContextThemeWrapper(context, R.style.Theme_WordDrill)
+        val binding = com.worddrill.app.databinding.SheetTtsPackBinding.inflate(
+            LayoutInflater.from(themed),
+        )
+        binding.tvStatus.text = "已装 v1.0.0"
+        binding.tvBody.text = "当前已安装 1.0.0。打开「使用离线语音」后，朗读由本机模型合成；关掉则照旧用系统语音。"
+        binding.featureBox.visibility = View.VISIBLE
+        binding.btnPrimary.text = "更新到 v1.0.1"
+        binding.secondaryRow.visibility = View.VISIBLE
+        binding.btnTest.visibility = View.VISIBLE
+        binding.btnUninstall.visibility = View.VISIBLE
+
+        val host = FrameLayout(themed).apply {
+            background = GradientDrawable().apply {
+                color = android.content.res.ColorStateList.valueOf(context.getColor(R.color.surface))
+                cornerRadius = 28 * context.resources.displayMetrics.density
+            }
+            addView(
+                binding.root,
+                FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.WRAP_CONTENT,
+                ),
+            )
+        }
+        val width = dp(context, 411)
+        host.measure(
+            View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+        )
+        host.layout(0, 0, width, host.measuredHeight)
+        capture(host, "sheet_tts_pack.png")
+    }
+
     private fun dp(context: Context, value: Int): Int =
         (value * context.resources.displayMetrics.density).toInt()
 
