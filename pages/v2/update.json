@@ -1,0 +1,8 @@
+{
+  "versionCode": 201,
+  "versionName": "2.0.0-alpha.2",
+  "content": "1. 全新 Jetpack Compose + Material 3 架构与 Liquid Glass 界面重构（2.0 预览版）\n2. 1.x 系列可直接覆盖安装，完整继承词库、错题、星标、打卡与复习进度\n3. 新增今日学习包环形进度、四色掌握度分布、A/B/C/D 选项与答题反馈\n4. 移除桌面小组件；优化玻璃卡片通透质感与徽章排版",
+  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.0.0-alpha.2/WordDrill-2.0.0-alpha.2.apk",
+  "size": 13799058,
+  "md5": "c0b43e63a48f1682d46f2cd07b7a5070"
+}

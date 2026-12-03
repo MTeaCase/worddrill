@@ -1,8 +1,8 @@
 {
-  "versionCode": 30,
-  "versionName": "1.7.0",
-  "content": "1. 全新界面：沉浸式渐变背景与光晕，卡片改成半透明「液态玻璃」，图标按含义分色（蓝 / 淡紫 / 青 / 薄荷绿，黄红点缀）\n2. 「我的」页顶部新增概览卡：今日已练、连续打卡、待复习；开关行整行可点\n3. 深色模式同步适配；弹层与确认框在 Android 12+ 使用背后模糊\n4. 修复「离线语音包 → 卸载」点了没反应（Android 11+ 包可见性），卸载后自动切回系统语音\n5. 训练方式卡片、输入框统一圆角、白底与软描边",
-  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v1.7.0/WordDrill-1.7.0.apk",
-  "size": 7825749,
-  "md5": "023245ac83b76849bb55310445c82ec7"
+  "versionCode": 201,
+  "versionName": "2.0.0-alpha.2",
+  "content": "1. 全新 Jetpack Compose + Material 3 架构与 Liquid Glass 界面重构（2.0 预览版）\n2. 1.x 系列可直接覆盖安装，完整继承词库、错题、星标、打卡与复习进度\n3. 新增今日学习包环形进度、四色掌握度分布、A/B/C/D 选项与答题反馈\n4. 移除桌面小组件；优化玻璃卡片通透质感与徽章排版",
+  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.0.0-alpha.2/WordDrill-2.0.0-alpha.2.apk",
+  "size": 13799058,
+  "md5": "c0b43e63a48f1682d46f2cd07b7a5070"
 }
