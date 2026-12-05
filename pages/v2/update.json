@@ -1,8 +1,8 @@
 {
-  "versionCode": 202,
-  "versionName": "2.0.0-alpha.3",
-  "content": "1. 新增「闪卡快刷」纯手势模式：点卡 3D 翻面看释义、例句与助记，左滑忘 / 右滑过\n2. 新增「易混词辨析」专项训练与双词对比卡片，答错形近干扰项自动对比字母差异并支持双词发音\n3. 新增单词个人笔记 / 助记口诀（支持快捷标签及完整备份导入导出）\n4. 整理首页练习模式为分类胶囊网格，升级「墨蓝澄雾」高级感配色体系",
-  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.0.0-alpha.3/WordDrill-2.0.0-alpha.3.apk",
-  "size": 13915572,
-  "md5": "dbe68b12a0da2c0baf234c509e12a1c3"
+  "versionCode": 203,
+  "versionName": "2.0.0-alpha.4",
+  "content": "1. 新增「多种配色方案」：保留「墨蓝澄雾」基础上，新增晴空钴蓝、松烟翠青、珊瑚暮橘、极光靛紫，支持「我的 → 配色方案」实时预览切换并适配深浅色模式\n2. UI 优化：修复二级页面顶部重复状态栏留白（「宽额头」），压缩首页学习包卡片与模式网格，并将题量快选与「开始练习」主按钮前移至首屏更易触达的位置\n3. 性能优化：将「练习」「复习」主页改为轻量预组合滚动，缓存背景/Hero 渐变着色器、去除透明混合重绘与二次测量，滑动更顺滑\n4. 动效细节：新增主题切色过渡、卡片/按钮按压微回弹、模式分组切换滑移及学习进度平滑补间动画",
+  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.0.0-alpha.4/WordDrill-2.0.0-alpha.4.apk",
+  "size": 13931956,
+  "md5": "6e2fc2f39d1be709bcdf45d834cb51fc"
 }
