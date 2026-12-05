@@ -1,8 +1,8 @@
 {
-  "versionCode": 203,
-  "versionName": "2.0.0-alpha.4",
-  "content": "1. 新增「多种配色方案」：保留「墨蓝澄雾」基础上，新增晴空钴蓝、松烟翠青、珊瑚暮橘、极光靛紫，支持「我的 → 配色方案」实时预览切换并适配深浅色模式\n2. UI 优化：修复二级页面顶部重复状态栏留白（「宽额头」），压缩首页学习包卡片与模式网格，并将题量快选与「开始练习」主按钮前移至首屏更易触达的位置\n3. 性能优化：将「练习」「复习」主页改为轻量预组合滚动，缓存背景/Hero 渐变着色器、去除透明混合重绘与二次测量，滑动更顺滑\n4. 动效细节：新增主题切色过渡、卡片/按钮按压微回弹、模式分组切换滑移及学习进度平滑补间动画",
-  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.0.0-alpha.4/WordDrill-2.0.0-alpha.4.apk",
-  "size": 13931956,
-  "md5": "6e2fc2f39d1be709bcdf45d834cb51fc"
+  "versionCode": 204,
+  "versionName": "2.0.0-alpha.5",
+  "content": "1. 修复首页练习模式卡片文字被截断（高度自适应，完整展示模式名称与提示）\n2. 新增 2×2 透明磨砂风「今日进度与闪卡」桌面微件：显示圆环进度、待复习词数与连续打卡天数，跟随主题配色渲染，主体直达今日学习包、右下角快捷进入闪卡\n3. 新增「我的 → 更多 → 添加桌面小组件」一键固定入口，答题、切换词库/配色时自动刷新微件",
+  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.0.0-alpha.5/WordDrill-2.0.0-alpha.5.apk",
+  "size": 13955209,
+  "md5": "4b1ed80f48a2bfe58f77cb7c58c5ded7"
 }
