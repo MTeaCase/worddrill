@@ -1,8 +1,8 @@
 {
-  "versionCode": 208,
-  "versionName": "2.0.0-rc4",
-  "content": "1. 全新精致微动效：底部胶囊底栏弹簧滑行指示器、答题错选衰减微抖与轻触觉反馈、答对选项轻弹、闪卡叠牌景深与撤销飞回、结算页正确率滚动与星光礼花、掌握度条与 7 天柱状图入场生长、星标弹跳、进度滚字与朗读脉冲\n2. 全局代码与文案审查修复（46 处）：修复闪卡翻面后滑动方向反转、Android 12+ 离线语音包卸载失败、大词库 SQLite 变量上限崩溃、双音节动词过去式拼写、备份恢复缺失字段与确认弹窗等\n3. 校对并修正内置词组辨析/熟词僻义题库、使用帮助（12 种题型）及隐私政策文档；沿用 R8 混淆与 arm64-v8a 裁剪支持无缝覆盖安装",
-  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.0.0-rc4/WordDrill-2.0.0-rc4.apk",
-  "size": 2843517,
-  "md5": "d8e81afdecd3f34ba84512fdec615956"
+  "versionCode": 209,
+  "versionName": "2.0.0-rc5",
+  "content": "1. 内置词库勘误与自动迁移（v2）：修正 accuse/statue/greeting/basis 释义、acut→acute、abortion/diverse/fighter/twentieth 词性、cigaret 去重合并、gesture/honourable 异常例句，拆分 346 条四级词性前缀、修复 471 处音标次重音符号与 80 条重复释义，并补齐 WordForms 47 个不规则动词\n2. 字母表顺序练习与首页精选自定义：首页「范围」新增随机/词库序/字母 A→Z 三选一与 A–Z 选词条（默认跳过已练词顺刷）；首页新增「编辑精选」支持勾选、增删、上下排序与恢复默认；快速组卷同步升级三选一并修复关闭乱序仍被打乱的问题\n3. 全新 5 组 GPU 微动效与细节打磨：首页圆环入场绘制与数字滚动、模式勾选弹性 pop、拼写框对错描边脉冲与进度条变色、弹窗阻尼进场、词库/错题列表平滑位移动效、成就已解锁卡片微光扫过、词汇量测试翻词与分数滚动；修复 Updater 检查时间戳、Confuse a./adj. 归一、通知小图标与未关闭语句等",
+  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.0.0-rc5/WordDrill-2.0.0-rc5.apk",
+  "size": 2858969,
+  "md5": "972cb0f952c05e3ee5c88a5a4771a221"
 }
