@@ -1,8 +1,8 @@
 {
-  "versionCode": 207,
-  "versionName": "2.0.0-rc3",
-  "content": "1. 闪卡快刷关闭本轮重练：左滑「忘了」仅记入错题/复习队列并进入下一张，总题数不再增加；其他练习模式仍保持错题本轮重练一次\n2. 闪卡快刷取消撤销 10 次上限：本轮会话内可连续撤销回第一张，无损回滚对应学习记录\n3. 沿用 R8 混淆、资源压缩与 arm64-v8a 裁剪（复用原签名证书支持无缝覆盖安装）",
-  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.0.0-rc3/WordDrill-2.0.0-rc3.apk",
-  "size": 2815301,
-  "md5": "3be59eb806b19f5c4ca0c56de0d43191"
+  "versionCode": 208,
+  "versionName": "2.0.0-rc4",
+  "content": "1. 全新精致微动效：底部胶囊底栏弹簧滑行指示器、答题错选衰减微抖与轻触觉反馈、答对选项轻弹、闪卡叠牌景深与撤销飞回、结算页正确率滚动与星光礼花、掌握度条与 7 天柱状图入场生长、星标弹跳、进度滚字与朗读脉冲\n2. 全局代码与文案审查修复（46 处）：修复闪卡翻面后滑动方向反转、Android 12+ 离线语音包卸载失败、大词库 SQLite 变量上限崩溃、双音节动词过去式拼写、备份恢复缺失字段与确认弹窗等\n3. 校对并修正内置词组辨析/熟词僻义题库、使用帮助（12 种题型）及隐私政策文档；沿用 R8 混淆与 arm64-v8a 裁剪支持无缝覆盖安装",
+  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.0.0-rc4/WordDrill-2.0.0-rc4.apk",
+  "size": 2843517,
+  "md5": "d8e81afdecd3f34ba84512fdec615956"
 }
