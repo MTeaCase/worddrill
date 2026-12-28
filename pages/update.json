@@ -1,8 +1,8 @@
 {
-  "versionCode": 209,
-  "versionName": "2.0.0-rc5",
-  "content": "1. 内置词库勘误与自动迁移（v2）：修正 accuse/statue/greeting/basis 释义、acut→acute、abortion/diverse/fighter/twentieth 词性、cigaret 去重合并、gesture/honourable 异常例句，拆分 346 条四级词性前缀、修复 471 处音标次重音符号与 80 条重复释义，并补齐 WordForms 47 个不规则动词\n2. 字母表顺序练习与首页精选自定义：首页「范围」新增随机/词库序/字母 A→Z 三选一与 A–Z 选词条（默认跳过已练词顺刷）；首页新增「编辑精选」支持勾选、增删、上下排序与恢复默认；快速组卷同步升级三选一并修复关闭乱序仍被打乱的问题\n3. 全新 5 组 GPU 微动效与细节打磨：首页圆环入场绘制与数字滚动、模式勾选弹性 pop、拼写框对错描边脉冲与进度条变色、弹窗阻尼进场、词库/错题列表平滑位移动效、成就已解锁卡片微光扫过、词汇量测试翻词与分数滚动；修复 Updater 检查时间戳、Confuse a./adj. 归一、通知小图标与未关闭语句等",
-  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.0.0-rc5/WordDrill-2.0.0-rc5.apk",
+  "versionCode": 210,
+  "versionName": "2.0.0-rc6",
+  "content": "1. 新增「错题永久保留」设置（默认关闭）：在「我的 → 学习设置」开启后，答对连对 2 次及直接标已掌握均不再自动移出错题本，仅手动「移出 / 清空」或「太简单」才移除；今日学习包错题池自动仅抽「待巩固」错题\n2. 错题本体验升级：新增「全部 / 待巩固 / 已巩固」状态筛选与角标，底栏练习按钮跟随筛选联动；点击卡片弹出单词详情（支持朗读发音、查看释义例句、直接编辑助记笔记、单独练习）；移出错题支持底部 Snackbar 一键「撤销」\n3. 动效与交互手感优化：闪卡左/右滑跨过阈值轻震动 + 翻面微触觉 + 底部三按钮 pressScale + 撤销计数角标滚动；全局 GlassCard / SettingRowItem 统一按压缩放；词库搜索清空按钮淡入缩放；配色圆点弹性缩放；首页模式标题切换滚动；答错反馈区新增「已收录错题本」提示",
+  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.0.0-rc6/WordDrill-2.0.0-rc6.apk",
   "size": 2858969,
-  "md5": "972cb0f952c05e3ee5c88a5a4771a221"
+  "md5": "a610f774b28c75a8074ce60f6efa56e5"
 }
