@@ -1,8 +1,8 @@
 {
-  "versionCode": 214,
-  "versionName": "2.1.1",
-  "content": "1. 修复 Next 模式切换后英文释义词库加载失败的问题（修复 Android AAPT2 自动剥离 .gz 资产后缀，并补全 Next 枚举 R8 保留规则）\n2. 优化「我的」页模式切换交互：将切换入口移至「我的」标题右侧，采用文字 + 旋转箭头下拉按钮与自绘玻璃浮层，内置标准 / Next 双模式详细解析，点击即切换且释放顶部空间\n3. 包含 v2.1.0 全部 Next 模式特性（高中 3500 / 四级双英文原版词库、0–7 级义项熟练度、点词联动查词、英文闪卡/四选一与 EdgeOne 云同步互通），沿用旧签名支持直接覆盖安装",
-  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.1.1/WordDrill-2.1.1.apk",
-  "size": 5996836,
-  "md5": "e012358e57bf433969913527a59223ba"
+  "versionCode": 215,
+  "versionName": "2.2.0",
+  "content": "1. Next 模式新增纯英文听力专项：新增「听音选义」与「听义选词」，支持自动朗读、重播、0.7× 慢速朗读与可选原文显示\n2. Next 模式新增首次引导向导与全英文界面开关（向导状态与界面语言仅保存在本机，不进入云同步）\n3. Next「英文释义选择」新增 CEFR（A1–C2）等级多选筛选；英英释义划线关联词支持跨两本 Next 词库联合检索\n4. 修复云同步在切换学习模式或本机偏好时误触发上传的问题；修复 Next 切换词库闪烁与主页面滑动卡顿；沿用旧签名支持直接覆盖安装",
+  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.2.0/WordDrill-2.2.0.apk",
+  "size": 6029604,
+  "md5": "e4183f6ad0e5d9518066f5e7e686f0a2"
 }
