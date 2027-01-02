@@ -1,8 +1,8 @@
 {
-  "versionCode": 216,
-  "versionName": "2.2.1",
-  "content": "1. Next 词库迁移至去重 SQLite 数据库（合并去重 3,890 条重复义项与 2,739 个重复词头），APK 瘦身近 1 MB（4.81 MB），各词书进度与云同步 100% 兼容\n2. Next 闪卡升级为「多义项可勾选」方案：正面提示当前义项序号与挖空语境，翻面列出全义项并支持顺手多选，仅提升勾选义项的掌握度且支持原子撤销\n3. 重写 Next 干扰项混淆算法：有语境选义优先以同词不同英文释义作为最高权重干扰项，结合同词性、长度平衡与 Top-12 加权随机\n4. Next 视觉与交互全面升级：全新极简几何光棱 Next 图标、两步式防误滑首次引导页、「我的」页竖版示意图模式切换框、CEFR 全局筛选收口至设置并移除「重置全部」、新增 Next「错题永久保留」开关\n5. 修复 Next 模式下手动点击朗读发音无声的问题，沿用旧签名支持直接覆盖安装",
-  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.2.1/WordDrill-2.2.1.apk",
-  "size": 5047430,
-  "md5": "ff69d03ae03f17391ea5ab598fe3850a"
+  "versionCode": 217,
+  "versionName": "2.2.2",
+  "content": "1. 修复 Next 首次引导页第二页弹跳不受控的问题，并固定顶部步骤栏与底部操作按钮\n2. CEFR 难度筛选升级为全 Next 词库全局筛选，A1–C2 六个等级始终开放多选\n3. Next 首页新增每次练习题数快捷切换（10 / 20 / 30 / 50 题），同步生效于今日练习与专项练习\n4. 新增 TTS 语音生成失败与缺少语音数据的实时弹窗提示\n5. 全面补全 Next 全英文界面漏译，修复复习页 Review 按钮排版挤压，同步更新「错题永久保留」提示文案",
+  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.2.2/WordDrill-2.2.2.apk",
+  "size": 5063814,
+  "md5": "3b6e4083eeb3aecbfcfdc799cb7f9cd5"
 }
