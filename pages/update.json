@@ -1,8 +1,8 @@
 {
-  "versionCode": 217,
-  "versionName": "2.2.2",
-  "content": "1. 修复 Next 首次引导页第二页弹跳不受控的问题，并固定顶部步骤栏与底部操作按钮\n2. CEFR 难度筛选升级为全 Next 词库全局筛选，A1–C2 六个等级始终开放多选\n3. Next 首页新增每次练习题数快捷切换（10 / 20 / 30 / 50 题），同步生效于今日练习与专项练习\n4. 新增 TTS 语音生成失败与缺少语音数据的实时弹窗提示\n5. 全面补全 Next 全英文界面漏译，修复复习页 Review 按钮排版挤压，同步更新「错题永久保留」提示文案",
-  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.2.2/WordDrill-2.2.2.apk",
+  "versionCode": 218,
+  "versionName": "2.2.3",
+  "content": "1. 优化 Next 英文释义词条点击关联：运行时补充常见词形、别名、美英拼写及所有格回退匹配，显著减少漏标下划线\n2. Next 词典搜索改为仅匹配英文词头与词形变化，避免释义正文干扰搜索结果\n3. Next 词典新增独立 CEFR 等级筛选（A1–C2 多选，显示当前词书各等级词数，与全局练习难度互不干扰）\n4. 修复 Listen → Word 练习页 Show Text 按钮错误换行的问题，并收紧未作答态按钮间距\n5. 补全 Next 模式下部分二级设置页与提示文案的英文翻译（语音包、云同步、配色方案与导入导出提示）",
+  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.2.3/WordDrill-2.2.3.apk",
   "size": 5063814,
-  "md5": "3b6e4083eeb3aecbfcfdc799cb7f9cd5"
+  "md5": "35a265f60ee0e64f252d631b1067933e"
 }
