@@ -1,8 +1,8 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.0",
-  "content": "1. 首个版本：美式 en_US / 英式 en_GB 两个离线发音模型\n2. 装完即用，运行时不联网；只支持 64 位（arm64）设备\n3. 装好后会出现在系统的「文字转语音」列表里",
-  "url": "https://gitee.com/MTeaCase/worddrilltts/releases/download/v1.0.0/WordDrill-tts-engine-1.0.0.apk",
-  "size": 41812295,
-  "md5": "00c0b0d94a57d5b8d45b546a656f57fe"
+  "versionCode": 2,
+  "versionName": "1.0.1",
+  "content": "1. 改为流式分句合成（generateWithCallback），长句和英文释义首音延迟大幅缩短\n2. 新增 16MB LRU 内存音频缓存，重播、慢速重复听与同词 0ms 秒响\n3. 优化取消机制，切题或中断时立即停止旧推理并避免竞态\n4. 启动后后台预加载当前口音模型图，空闲释放时间由 90 秒延至 10 分钟\n5. 复用 PCM 缓冲区，减少音频写出时的内存分配与卡顿",
+  "url": "https://gitee.com/MTeaCase/worddrilltts/releases/download/v1.0.1/WordDrill-tts-engine-1.0.1.apk",
+  "size": 41817335,
+  "md5": "9ec458e580fc4a23a860e4179134b0de"
 }

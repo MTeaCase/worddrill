@@ -1,8 +1,8 @@
 {
-  "versionCode": 220,
-  "versionName": "2.2.5",
-  "content": "1. Next 新增「例句挖空（Cloze）」双入口：例句选词与例句拼写（按句中实际词形出题、统一大小写防泄题、规则屈折形态严格匹配同形态干扰项、右上角灯泡英英提示 + 可选中文救急、拼写词形提醒）\n2. Next 新增短语专项（Phrases Drill）：复用词库短语与例句进行英英释义辨析，不改父词义项排期与错题\n3. Meaning Choice 选项含同词其他义项时新增「多义辨析 / Multi-sense」徽章\n4. Next 闪卡快刷移除左右滑动手势与相关文案，保留点击翻面提示；多义项单词在展开义项前禁用「记得 / Known」\n5. Next 设置 → 测试性功能新增「答题计时与反应速度」（本机开关，默认关；统计平均反应、直觉快答 ≤2.5s 与慢答 >4s）\n6. 升级 Next 词库至 next_lexicon_v2.db（无损替换 final_fixed 版 3500 词与四级英英释义，ID 全兼容无缝继承学习记录）",
-  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.2.5/WordDrill-2.2.5.apk",
+  "versionCode": 221,
+  "versionName": "2.2.6",
+  "content": "1. L7 已掌握义项不再生成复习排期（新升 L7 与历史 L7 均不再进入到期复习或被误计为新词，已学过列表显示「已掌握 · 无需复习排期」）\n2. 强化例句选词（Cloze Choice）混淆度：专用停用词过滤泛词，提高拼写形近、公共前缀、语义场与词性/屈折形态匹配权重\n3. 优化短语专项进入速度：预索引 PhraseEntry 并改用 PriorityQueue(12)，消除进页卡顿\n4. 优化语音播放响应：启动/进入练习页时预热 TTS 引擎并移除 QUEUE_FLUSH 前冗余 stop()；配套离线语音包同步发布 v1.0.1（流式分句输出 + 16MB 内存缓存 + 模型预热）",
+  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.2.6/WordDrill-2.2.6.apk",
   "size": 5342014,
-  "md5": "6b070b9ebd12cb34ede21fadbc7f9990"
+  "md5": "aded6db3b40a3e68da372e03d7b616ef"
 }
