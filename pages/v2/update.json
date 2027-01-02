@@ -1,8 +1,8 @@
 {
-  "versionCode": 221,
-  "versionName": "2.2.6",
-  "content": "1. L7 已掌握义项不再生成复习排期（新升 L7 与历史 L7 均不再进入到期复习或被误计为新词，已学过列表显示「已掌握 · 无需复习排期」）\n2. 强化例句选词（Cloze Choice）混淆度：专用停用词过滤泛词，提高拼写形近、公共前缀、语义场与词性/屈折形态匹配权重\n3. 优化短语专项进入速度：预索引 PhraseEntry 并改用 PriorityQueue(12)，消除进页卡顿\n4. 优化语音播放响应：启动/进入练习页时预热 TTS 引擎并移除 QUEUE_FLUSH 前冗余 stop()；配套离线语音包同步发布 v1.0.1（流式分句输出 + 16MB 内存缓存 + 模型预热）",
-  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.2.6/WordDrill-2.2.6.apk",
-  "size": 5342014,
-  "md5": "aded6db3b40a3e68da372e03d7b616ef"
+    "versionCode":  222,
+    "versionName":  "2.2.7",
+    "content":  "1. 修复短语专项结算页错题卡片误展示母词释义的问题，改为显示短语自身英/中释义\n2. 修复 NextViewModel.refresh() 并发覆盖 activeSession、搜索词与筛选条件的竞态\n3. 修复词条详情内点击划线生词跳转新词时滚动条不回顶的问题\n4. 统一听音题答题后选项小字展示（Listen → Meaning 显示「英文词头 · 中文释义」，Listen → Word 显示中文释义）\n5. 短语题干扰项增加互相冲突去重，短语例句高亮改为词边界正则匹配\n6. 补齐物理/侧滑返回退出练习页的状态清理与刷新，修复英文模式少量漏译并统一文案为「义项」\n7. 配套离线语音包同步更新至 v1.0.3（修复 v1.0.1 JNI 回调签名 + 首次推理预热 + 按需解包 + 记忆口音）",
+    "url":  "https://gitee.com/MTeaCase/worddrill/releases/download/v2.2.7/WordDrill-2.2.7.apk",
+    "size":  5358398,
+    "md5":  "5158f2e196e3697b9bfd063e18c8636c"
 }
