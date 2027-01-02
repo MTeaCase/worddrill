@@ -1,8 +1,8 @@
 {
-  "versionCode": 218,
-  "versionName": "2.2.3",
-  "content": "1. 优化 Next 英文释义词条点击关联：运行时补充常见词形、别名、美英拼写及所有格回退匹配，显著减少漏标下划线\n2. Next 词典搜索改为仅匹配英文词头与词形变化，避免释义正文干扰搜索结果\n3. Next 词典新增独立 CEFR 等级筛选（A1–C2 多选，显示当前词书各等级词数，与全局练习难度互不干扰）\n4. 修复 Listen → Word 练习页 Show Text 按钮错误换行的问题，并收紧未作答态按钮间距\n5. 补全 Next 模式下部分二级设置页与提示文案的英文翻译（语音包、云同步、配色方案与导入导出提示）",
-  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.2.3/WordDrill-2.2.3.apk",
-  "size": 5063814,
-  "md5": "35a265f60ee0e64f252d631b1067933e"
+  "versionCode": 219,
+  "versionName": "2.2.4",
+  "content": "1. Next 首页移除「今日英文练习」入口，升级为词义进度条卡片（已掌握 / 学习中 / 未学习三段式动画进度条）\n2. Next 复习页复刻标准版：新增独立错题本（支持手动删除、一键清空、撤销与重练）、已学过（0–7 级分层筛选）、星标词汇二级页，并内置近半年打卡热力图\n3. Next 练习结束页全面升级（对齐标准版）：动画正确率、庆祝粒子动效、3 栏统计摘要、总用时、错题详情回看及一键重练错题\n4. Meaning Choice 作答后选项下方改为「英文词头 · 中文释义」，并在上方题目卡片右下角新增快捷 Next 按钮\n5. Next 词库搜索结果高亮匹配字母（含词形命中提示）\n6. 修复主动退出 Meaning Choice 后误跳到 Review 页的导航问题，并全面修复全英文界面多处错误换行与挤压",
+  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.2.4/WordDrill-2.2.4.apk",
+  "size": 5096582,
+  "md5": "6ce72ca67462a124479b3993ffd368fb"
 }
