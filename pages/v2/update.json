@@ -1,8 +1,8 @@
 {
-  "versionCode": 219,
-  "versionName": "2.2.4",
-  "content": "1. Next 首页移除「今日英文练习」入口，升级为词义进度条卡片（已掌握 / 学习中 / 未学习三段式动画进度条）\n2. Next 复习页复刻标准版：新增独立错题本（支持手动删除、一键清空、撤销与重练）、已学过（0–7 级分层筛选）、星标词汇二级页，并内置近半年打卡热力图\n3. Next 练习结束页全面升级（对齐标准版）：动画正确率、庆祝粒子动效、3 栏统计摘要、总用时、错题详情回看及一键重练错题\n4. Meaning Choice 作答后选项下方改为「英文词头 · 中文释义」，并在上方题目卡片右下角新增快捷 Next 按钮\n5. Next 词库搜索结果高亮匹配字母（含词形命中提示）\n6. 修复主动退出 Meaning Choice 后误跳到 Review 页的导航问题，并全面修复全英文界面多处错误换行与挤压",
-  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.2.4/WordDrill-2.2.4.apk",
-  "size": 5096582,
-  "md5": "6ce72ca67462a124479b3993ffd368fb"
+  "versionCode": 220,
+  "versionName": "2.2.5",
+  "content": "1. Next 新增「例句挖空（Cloze）」双入口：例句选词与例句拼写（按句中实际词形出题、统一大小写防泄题、规则屈折形态严格匹配同形态干扰项、右上角灯泡英英提示 + 可选中文救急、拼写词形提醒）\n2. Next 新增短语专项（Phrases Drill）：复用词库短语与例句进行英英释义辨析，不改父词义项排期与错题\n3. Meaning Choice 选项含同词其他义项时新增「多义辨析 / Multi-sense」徽章\n4. Next 闪卡快刷移除左右滑动手势与相关文案，保留点击翻面提示；多义项单词在展开义项前禁用「记得 / Known」\n5. Next 设置 → 测试性功能新增「答题计时与反应速度」（本机开关，默认关；统计平均反应、直觉快答 ≤2.5s 与慢答 >4s）\n6. 升级 Next 词库至 next_lexicon_v2.db（无损替换 final_fixed 版 3500 词与四级英英释义，ID 全兼容无缝继承学习记录）",
+  "url": "https://gitee.com/MTeaCase/worddrill/releases/download/v2.2.5/WordDrill-2.2.5.apk",
+  "size": 5342014,
+  "md5": "6b070b9ebd12cb34ede21fadbc7f9990"
 }
