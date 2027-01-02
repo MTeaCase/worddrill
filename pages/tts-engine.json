@@ -1,8 +1,8 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
-  "content": "1. 改为流式分句合成（generateWithCallback），长句和英文释义首音延迟大幅缩短\n2. 新增 16MB LRU 内存音频缓存，重播、慢速重复听与同词 0ms 秒响\n3. 优化取消机制，切题或中断时立即停止旧推理并避免竞态\n4. 启动后后台预加载当前口音模型图，空闲释放时间由 90 秒延至 10 分钟\n5. 复用 PCM 缓冲区，减少音频写出时的内存分配与卡顿",
-  "url": "https://gitee.com/MTeaCase/worddrilltts/releases/download/v1.0.1/WordDrill-tts-engine-1.0.1.apk",
-  "size": 41817335,
-  "md5": "9ec458e580fc4a23a860e4179134b0de"
+    "versionCode":  3,
+    "versionName":  "1.0.2",
+    "content":  "1. 修复 v1.0.1 流式合成在 Kotlin 2.1 + D8 环境下因 lambda 方法签名不匹配导致离线语音无法朗读的问题\n2. 保留流式分句合成、16MB LRU 内存音频缓存、后台模型预热与 10 分钟空闲释放\n3. 增加合成异常日志记录，便于定位问题",
+    "url":  "https://gitee.com/MTeaCase/worddrilltts/releases/download/v1.0.2/WordDrill-tts-engine-1.0.2.apk",
+    "size":  41817895,
+    "md5":  "d6bc1d995a0d0f7b7cc8cf73d6968c84"
 }
